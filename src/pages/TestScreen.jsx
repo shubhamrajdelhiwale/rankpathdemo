@@ -51,6 +51,38 @@ export default function TestScreen() {
     setQuestions(qData);
   };
 
+
+  // === FULLSCREEN + REMOVE SITE LAYOUT ===
+useEffect(() => {
+  // lock scroll & hide layout
+  document.body.classList.add("exam-mode");
+  document.body.style.overflow = "hidden";
+
+  // enter fullscreen
+  const goFull = () => {
+    const el = document.documentElement;
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    else if (el.msRequestFullscreen) el.msRequestFullscreen();
+  };
+  goFull();
+
+  // auto re-enter if user exits
+  const handleExit = () => {
+    if (!document.fullscreenElement) goFull();
+  };
+  document.addEventListener("fullscreenchange", handleExit);
+
+  return () => {
+    // restore UI
+    document.body.classList.remove("exam-mode");
+    document.body.style.overflow = "auto";
+    document.removeEventListener("fullscreenchange", handleExit);
+    document.exitFullscreen?.();
+  };
+}, []);
+
+
   // -------------------------------------
   // LOADING SCREEN
   // -------------------------------------
@@ -116,6 +148,7 @@ export default function TestScreen() {
   // UI
   // -------------------------------------
   return (
+    <div className="exam-container">
     <div className="flex flex-col h-screen bg-gray-900 text-white">
 
       {/* HEADER */}
@@ -229,6 +262,7 @@ export default function TestScreen() {
 
         </div>
       </div>
+    </div>
     </div>
   );
 }

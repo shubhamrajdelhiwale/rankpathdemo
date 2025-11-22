@@ -34,6 +34,8 @@ import ReportedQuestion from "./pages/ReportedQuestion";
 import ExamRankCalculator from "./pages/ExamRankCalculator";
 import PdfReader from "./pages/PdfReader";
 import FullAnswersPage from "./pages/FullAnswersPage";
+import SscCgl from "./pages/ssc-cgl";
+
 
 
 
@@ -57,6 +59,7 @@ export default function App() {
         {/* PAGE CONTENT */}
         <main className="flex-1 overflow-y-auto bg-[#0d1321] px-6 py-6">
           <ScrollToTop />
+          
 
           <Routes>
 
@@ -93,6 +96,8 @@ export default function App() {
             <Route path="/exam-rank-calculator" element={<ExamRankCalculator />} />
             <Route path="/pdf-reader" element={<PdfReader />} />
             <Route path="/full-answers/:id" element={<FullAnswersPage />} />
+            <Route path="/page/ssc-cgl" element={<SscCgl />} />
+
 
             
             {/* 🔥 ADMIN PANEL ROUTES */}

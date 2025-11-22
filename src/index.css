@@ -20,3 +20,39 @@
 }
 
 
+/* hides the entire website UI in exam mode */
+body.exam-mode header,
+body.exam-mode nav,
+body.exam-mode .sidebar,
+body.exam-mode .footer,
+body.exam-mode .navbar,
+body.exam-mode .top-nav,
+body.exam-mode .app-header,
+body.exam-mode .app-sidebar {
+  display: none !important;
+}
+
+body.exam-mode {
+  background: #ffffff !important;
+  overflow: hidden !important;
+}
+
+.exam-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.exam-container {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden !important;
+  background: white !important;
+}

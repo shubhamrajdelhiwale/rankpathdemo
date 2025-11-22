@@ -8,7 +8,7 @@ export default function ImportSet() {
   const append = (msg) =>
     setLog((p) => p + `[${new Date().toLocaleTimeString()}] ${msg}\n`);
 
-  // 🔵 MAIN IMPORT FUNCTION
+  // MAIN IMPORT FUNCTION
   const handleImport = async (setData) => {
     try {
       setLoading(true);
@@ -16,17 +16,24 @@ export default function ImportSet() {
 
       append("🚀 Import started…");
 
-      // --------------------------
-      // 1️⃣ Insert TEST (auto UUID)
-      // --------------------------
-      append("🟦 Creating test...");
+      // ---------- CATEGORY SLUG ----------
+      const categorySlug = (setData.exam || setData.category || "general")
+        .toLowerCase()
+        .replace(/\s+/g, "-");
+
+      append(`📌 Category detected: ${categorySlug}`);
+
+      // ------------------------------------
+      // 1️⃣ Insert TEST
+      // ------------------------------------
+      append("🟦 Creating test…");
 
       const { data: testRow, error: testErr } = await supabase
         .from("tests")
         .insert({
           title: setData.title || "New Test",
           description: setData.description || "",
-          category: setData.category || "UPSC",
+          category: categorySlug, // NEW CATEGORY LOGIC
           total_questions: 0,
           total_marks: 0,
           time_limit: setData.time_limit || 120,
@@ -40,9 +47,9 @@ export default function ImportSet() {
       const testId = testRow.id;
       append(`🟢 Test created → ${testId}`);
 
-      // ------------------------------------------------
-      // 2️⃣ Insert SECTIONS (auto UUID for each section)
-      // ------------------------------------------------
+      // ------------------------------------
+      // 2️⃣ Insert SECTIONS
+      // ------------------------------------
       append("🟦 Creating sections…");
 
       const sectionIdMap = {};
@@ -70,9 +77,9 @@ export default function ImportSet() {
 
       append("🟢 All sections inserted.");
 
-      // -------------------------------------
-      // 3️⃣ Insert QUESTIONS (auto UUID too)
-      // -------------------------------------
+      // ------------------------------------
+      // 3️⃣ Insert QUESTIONS
+      // ------------------------------------
       append("🟦 Inserting questions…");
 
       let totalQuestions = 0;
@@ -111,9 +118,7 @@ export default function ImportSet() {
 
       append("🟢 All questions inserted.");
 
-      // ------------------------------------------------
-      // 4️⃣ Update TEST total_questions + total_marks
-      // ------------------------------------------------
+      // UPDATE SUMMARY
       await supabase
         .from("tests")
         .update({
@@ -122,7 +127,9 @@ export default function ImportSet() {
         })
         .eq("id", testId);
 
-      append(`📊 Updated test summary → ${totalQuestions} Qs, ${totalMarks} marks`);
+      append(
+        `📊 Updated test summary → ${totalQuestions} Qs, ${totalMarks} marks`
+      );
 
       append("🎉 IMPORT COMPLETE");
 
@@ -134,9 +141,7 @@ export default function ImportSet() {
     }
   };
 
-  // ----------------------------------------
-  // UI - Upload Set File (.js or .json)
-  // ----------------------------------------
+  // FILE INPUT HANDLER
   const loadFile = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -150,11 +155,10 @@ export default function ImportSet() {
 
     try {
       if (file.name.endsWith(".js")) {
-        // parse JS set file safely
         const exports = {};
         const module = { exports };
         eval(text);
-        data = module.exports.default || module.exports || exports.default;
+        data = module.exports?.default || module.exports || exports.default;
       } else {
         data = JSON.parse(text);
       }

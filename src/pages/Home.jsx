@@ -18,7 +18,7 @@ export default function Home() {
       img: "https://picsum.photos/seed/ssc/120/120",
       title: "SSC CGL",
       tests: "60+ Mock Tests",
-      route: "/page/ssc-tests",
+      route: "/page/ssc-cgl",
     },
     {
       img: "https://picsum.photos/seed/ibps/120/120",
@@ -90,13 +90,7 @@ export default function Home() {
               Banking, Railways, and more. Get detailed analysis and compete
               with aspirants nationwide.
             </p>
-            {/* upload temporary button  */}
-              <button
-                onClick={uploadSetToSupabase}
-                className="p-3 bg-green-600 text-white rounded"
-              >
-                Upload Set 1 to Supabase
-              </button>
+            
             <div className="flex gap-4 flex-wrap">
               <button
                 onClick={() => navigate("/UPSCTests")}

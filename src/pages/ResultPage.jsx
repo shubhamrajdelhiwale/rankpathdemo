@@ -2,6 +2,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import { supabase } from "../supabaseClient";
+
 import {
   RadialBarChart,
   RadialBar,
@@ -38,6 +39,23 @@ export default function ResultPage() {
   const [rankInfo, setRankInfo] = useState(null); // { rank, totalParticipants, percentile }
   const [questionsMap, setQuestionsMap] = useState({}); // qid -> question (to show text/options)
   const [activeFilter, setActiveFilter] = useState("all"); // all/correct/wrong/unattempted/marked
+
+  useEffect(() => {
+  // Replace history so back doesn't go to TestPage
+  window.history.pushState(null, "", window.location.href);
+
+  const handleBack = () => {
+    navigate("/UPSCTests");  // redirect where you want
+  };
+
+  window.addEventListener("popstate", handleBack);
+
+  return () => {
+    window.removeEventListener("popstate", handleBack);
+  };
+}, []);
+
+
 
   useEffect(() => {
     async function init() {
@@ -629,12 +647,21 @@ export default function ResultPage() {
             </button>
 
             {/* Full Answers Page */}
+            {/* Full Answers Page */}
             <button
-              onClick={() => navigate(`/full-answers/${testId}`, { state: { result } })}
+              onClick={() =>
+                navigate(`/full-answers/${testId}`, {
+                  state: {
+                    result,
+                    fullQuestions: Object.values(questionsMap || {}),  // <-- send questions here
+                  },
+                })
+              }
               className="px-4 py-2 bg-indigo-600 text-white rounded"
             >
               Full Answer Page
             </button>
+
 
             {/* Reattempt Test */}
             <button
